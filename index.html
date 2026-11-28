@@ -1650,39 +1650,39 @@
           <label><i class="fa-solid fa-bolt"></i> Cari Cepat Wilayah / Kelurahan Anda:</label>
           <div class="search-input-wrap">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="quickSearchInput" placeholder="Ketik nama Kelurahan, Kecamatan, atau Kota (misal: Heledulaa, Moodu, Sipatana, Dago, Tebet)..." oninput="handleQuickSearch()" autocomplete="off" />
+            <input type="text" id="quickSearchInput" placeholder="Ketik nama Kelurahan atau Kecamatan di Kota Gorontalo (misal: Heledulaa, Moodu, Sipatana, Biawu, Dulomo)..." oninput="handleQuickSearch()" autocomplete="off" />
             <div class="autocomplete-list" id="autocompleteList"></div>
           </div>
         </div>
 
         <div class="divider-text">
-          <span>Atau Pilih Berdasarkan Hirarki Wilayah</span>
+          <span>Atau Pilih Berdasarkan Hirarki Wilayah Kota Gorontalo</span>
         </div>
 
         <div class="grid-select">
           <div class="field-group">
             <label for="selectProv">1. Provinsi</label>
             <select id="selectProv" onchange="handleSelectProv()">
-              <option value="">-- Pilih Provinsi --</option>
+              <option value="Gorontalo">Gorontalo</option>
             </select>
           </div>
 
           <div class="field-group">
-            <label for="selectKab">2. Kabupaten / Kota</label>
-            <select id="selectKab" onchange="handleSelectKab()" disabled>
-              <option value="">-- Pilih Kab/Kota --</option>
+            <label for="selectKab">2. Kota</label>
+            <select id="selectKab" onchange="handleSelectKab()">
+              <option value="Kota Gorontalo">Kota Gorontalo</option>
             </select>
           </div>
 
           <div class="field-group">
             <label for="selectKec">3. Kecamatan</label>
-            <select id="selectKec" onchange="handleSelectKec()" disabled>
+            <select id="selectKec" onchange="handleSelectKec()">
               <option value="">-- Pilih Kecamatan --</option>
             </select>
           </div>
 
           <div class="field-group">
-            <label for="selectKel">4. Kelurahan / Desa</label>
+            <label for="selectKel">4. Kelurahan</label>
             <select id="selectKel" disabled>
               <option value="">-- Pilih Kelurahan --</option>
             </select>
@@ -2103,30 +2103,8 @@
   </footer>
 
   <script>
-    // Database Hirarki Wilayah & Flat List for Quick Autocomplete
+    // Database Hirarki Wilayah & Flat List for Quick Autocomplete (Khusus Kota Gorontalo)
     const wilayahData = {
-      "Jawa Barat": {
-        "Kota Bandung": {
-          "Kec. Coblong": ["Kel. Dago", "Kel. Sadang Serang", "Kel. Sekeloa"],
-          "Kec. Sukasari": ["Kel. Gegerkalong", "Kel. Isola", "Kel. Sarijadi"]
-        },
-        "Kabupaten Bandung": {
-          "Kec. Soreang": ["Desa Soreang", "Desa Panyirapan"],
-          "Kec. Dayeuhkolot": ["Desa Dayeuhkolot", "Desa Citeureup"]
-        }
-      },
-      "DKI Jakarta": {
-        "Kota Jakarta Selatan": {
-          "Kec. Tebet": ["Kel. Tebet Barat", "Kel. Tebet Timur", "Kel. Manggarai"],
-          "Kec. Setiabudi": ["Kel. Karet Kuningan", "Kel. Menteng Atas"]
-        }
-      },
-      "Jawa Timur": {
-        "Kota Surabaya": {
-          "Kec. Wonokromo": ["Kel. Darmo", "Kel. Sawunggaling", "Kel. Jagir"],
-          "Kec. Gubeng": ["Kel. Airlangga", "Kel. Barata Jaya"]
-        }
-      },
       "Gorontalo": {
         "Kota Gorontalo": {
           "Kec. Dumbo Raya": [
@@ -2197,10 +2175,6 @@
             "Kel. Tanggikiki",
             "Kel. Tapa"
           ]
-        },
-        "Kabupaten Gorontalo": {
-          "Kec. Limboto": ["Kel. Limboto", "Desa Buhu"],
-          "Kec. Telaga": ["Desa Telaga Biru", "Desa Ayuhula"]
         }
       }
     };
@@ -2308,21 +2282,21 @@
     const kecEl  = document.getElementById('selectKec');
     const kelEl  = document.getElementById('selectKel');
 
+    const DEFAULT_PROV = 'Gorontalo';
+    const DEFAULT_KOTA = 'Kota Gorontalo';
+
     function updateRegionCards(p, k, c, l) {
-      let deskripsi = `${k}, ${p}`;
+      const prov = DEFAULT_PROV;
+      const kota = DEFAULT_KOTA;
+      let deskripsi = `${kota}, ${prov}`;
       if (c) deskripsi += `, ${c}`;
       if (l) deskripsi += ` (${l})`;
 
-      const isGorontalo = p === 'Gorontalo';
-      const jamOperasional = isGorontalo
-        ? 'Senin - Jumat (08.00 - 15.30 WITA)'
-        : 'Senin - Jumat (08.00 - 15.30 WIB)';
-      const kontakLayanan = k === 'Kota Gorontalo'
-        ? 'Email: dkps@gorontalokota.go.id'
-        : 'WA Layanan: 0812-3456-7890';
-      const subtitle = `Pengurusan dokumen diproses di Kantor Kecamatan ${c || k} atau Kantor Disdukcapil ${k}.`;
-      const officeNameText = `Disdukcapil ${k} / Kantor ${c || 'Kecamatan'}`;
-      const mapsUrl = `https://maps.google.com/?q=Disdukcapil+${encodeURIComponent(k)}`;
+      const jamOperasional = 'Senin - Jumat (08.00 - 15.30 WITA)';
+      const kontakLayanan = 'Email: dkps@gorontalokota.go.id';
+      const subtitle = `Pengurusan dokumen diproses di Kantor Kecamatan ${c || kota} atau Kantor Disdukcapil ${kota}.`;
+      const officeNameText = `Disdukcapil ${kota} / Kantor ${c || 'Kecamatan'}`;
+      const mapsUrl = `https://maps.google.com/?q=Disdukcapil+${encodeURIComponent(kota)}`;
 
       // Update Location Card di halaman Persyaratan Layanan (#layanan)
       document.getElementById('activeRegionTitle').innerHTML = `<i class="fa-solid fa-location-dot"></i> Wilayah Terpilih: <b>${deskripsi}</b>`;
@@ -2341,33 +2315,41 @@
     }
 
     function restoreSavedRegion() {
+      provEl.value = DEFAULT_PROV;
+      handleSelectProv();
+      kabEl.value = DEFAULT_KOTA;
+      handleSelectKab();
+
       try {
         const saved = JSON.parse(localStorage.getItem('dukcapil_selected_region') || 'null');
-        if (saved && saved.p && wilayahData[saved.p] && wilayahData[saved.p][saved.k]) {
-          provEl.value = saved.p;
-          handleSelectProv();
-          kabEl.value = saved.k;
-          handleSelectKab();
-          if (saved.c && wilayahData[saved.p][saved.k][saved.c]) {
-            kecEl.value = saved.c;
+        if (saved && saved.p === DEFAULT_PROV && saved.k === DEFAULT_KOTA) {
+          let validKec = '';
+          let validKel = '';
+          if (saved.c && wilayahData[DEFAULT_PROV][DEFAULT_KOTA][saved.c]) {
+            validKec = saved.c;
+            kecEl.value = validKec;
             handleSelectKec();
-            if (saved.l) kelEl.value = saved.l;
+            if (saved.l && wilayahData[DEFAULT_PROV][DEFAULT_KOTA][validKec].includes(saved.l)) {
+              validKel = saved.l;
+              kelEl.value = validKel;
+            }
           }
-          updateRegionCards(saved.p, saved.k, saved.c || '', saved.l || '');
+          updateRegionCards(DEFAULT_PROV, DEFAULT_KOTA, validKec, validKel);
           return;
+        }
+        // Reset localStorage jika sebelumnya menyimpan wilayah di luar Kota Gorontalo
+        if (saved) {
+          localStorage.setItem('dukcapil_selected_region', JSON.stringify({ p: DEFAULT_PROV, k: DEFAULT_KOTA, c: '', l: '' }));
         }
       } catch (e) {}
 
       // Default awal: Gorontalo -> Kota Gorontalo
-      provEl.value = 'Gorontalo';
-      handleSelectProv();
-      kabEl.value = 'Kota Gorontalo';
-      handleSelectKab();
-      updateRegionCards('Gorontalo', 'Kota Gorontalo', '', '');
+      updateRegionCards(DEFAULT_PROV, DEFAULT_KOTA, '', '');
     }
 
     window.onload = () => {
       buildSearchIndex();
+      provEl.innerHTML = '';
       for (let p in wilayahData) {
         provEl.options.add(new Option(p, p));
       }
@@ -2428,7 +2410,7 @@
 
       const matches = searchIndex.filter(item => item.label.toLowerCase().includes(val));
       if (matches.length === 0) {
-        listEl.innerHTML = '<div class="autocomplete-item"><i class="fa-solid fa-circle-exclamation"></i> Wilayah tidak ditemukan</div>';
+        listEl.innerHTML = '<div class="autocomplete-item"><i class="fa-solid fa-circle-exclamation"></i> Wilayah Kota Gorontalo tidak ditemukan</div>';
       } else {
         listEl.innerHTML = matches.slice(0, 10).map(m => `
           <div class="autocomplete-item" onclick="selectFromAutocomplete('${m.prov}', '${m.kab}', '${m.kec}', '${m.kel}')">
@@ -2455,30 +2437,34 @@
       simpanWilayah();
     }
 
-    // Cascading Dropdown Selectors
+    // Cascading Dropdown Selectors (Terkunci ke Gorontalo -> Kota Gorontalo)
     function handleSelectProv() {
-      kabEl.innerHTML = '<option value="">-- Pilih Kab/Kota --</option>';
+      kabEl.innerHTML = '';
       kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
       kelEl.innerHTML = '<option value="">-- Pilih Kelurahan --</option>';
-      kabEl.disabled = true; kecEl.disabled = true; kelEl.disabled = true;
+      kelEl.disabled = true;
 
-      const prov = provEl.value;
-      if (prov && wilayahData[prov]) {
+      const prov = provEl.value || DEFAULT_PROV;
+      provEl.value = prov;
+      if (wilayahData[prov]) {
         for (let k in wilayahData[prov]) {
           kabEl.options.add(new Option(k, k));
         }
         kabEl.disabled = false;
+        kabEl.value = DEFAULT_KOTA;
+        handleSelectKab();
       }
     }
 
     function handleSelectKab() {
       kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
       kelEl.innerHTML = '<option value="">-- Pilih Kelurahan --</option>';
-      kecEl.disabled = true; kelEl.disabled = true;
+      kelEl.disabled = true;
 
-      const p = provEl.value;
-      const k = kabEl.value;
-      if (p && k && wilayahData[p][k]) {
+      const p = provEl.value || DEFAULT_PROV;
+      const k = kabEl.value || DEFAULT_KOTA;
+      kabEl.value = k;
+      if (wilayahData[p] && wilayahData[p][k]) {
         for (let c in wilayahData[p][k]) {
           kecEl.options.add(new Option(c, c));
         }
@@ -2490,23 +2476,23 @@
       kelEl.innerHTML = '<option value="">-- Pilih Kelurahan --</option>';
       kelEl.disabled = true;
 
-      const p = provEl.value;
-      const k = kabEl.value;
+      const p = provEl.value || DEFAULT_PROV;
+      const k = kabEl.value || DEFAULT_KOTA;
       const c = kecEl.value;
-      if (p && k && c && wilayahData[p][k][c]) {
+      if (c && wilayahData[p] && wilayahData[p][k] && wilayahData[p][k][c]) {
         wilayahData[p][k][c].forEach(l => kelEl.options.add(new Option(l, l)));
         kelEl.disabled = false;
       }
     }
 
     function simpanWilayah() {
-      const p = provEl.value;
-      const k = kabEl.value;
+      const p = provEl.value || DEFAULT_PROV;
+      const k = kabEl.value || DEFAULT_KOTA;
       const c = kecEl.value;
       const l = kelEl.value;
 
-      if (!p || !k) {
-        alert("Silakan pilih minimal Provinsi dan Kabupaten/Kota!");
+      if (!wilayahData[p] || !wilayahData[p][k]) {
+        alert("Wilayah layanan saat ini hanya mencakup Kota Gorontalo, Provinsi Gorontalo.");
         return;
       }
 
