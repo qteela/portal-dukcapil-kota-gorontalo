@@ -1485,10 +1485,169 @@
       border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
+    /* Welcome Splash Overlay */
+    body.welcome-open {
+      overflow: hidden;
+    }
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 92% 90%, rgba(139, 92, 246, 0.78) 0%, rgba(109, 40, 217, 0.35) 34%, transparent 64%),
+        radial-gradient(circle at 50% 48%, rgba(124, 58, 237, 0.22) 0%, transparent 60%),
+        linear-gradient(135deg, #1b053b 0%, #2a0a59 42%, #3d127e 76%, #561bb0 100%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.45s ease;
+    }
+    .welcome-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-card {
+      width: 100%;
+      max-width: 472px;
+      padding: 46px 38px 42px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(167, 139, 250, 0.14) 0%, rgba(91, 33, 182, 0.2) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 28px 70px rgba(8, 2, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: welcomeCardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes welcomeCardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .welcome-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #9f67ff 0%, #7c3aed 65%, #6d28d9 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.72), 0 8px 20px rgba(59, 7, 100, 0.5);
+    }
+    .welcome-top-pill {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f5f3ff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .welcome-top-pill svg {
+      width: 13px;
+      height: 13px;
+      color: #e9d5ff;
+      flex-shrink: 0;
+    }
+    .welcome-card h1 {
+      margin-top: 18px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.88rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .welcome-desc {
+      margin-top: 15px;
+      max-width: 390px;
+      font-size: 0.87rem;
+      line-height: 1.62;
+      color: rgba(243, 232, 255, 0.86);
+      font-weight: 400;
+    }
+    .welcome-badges {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .welcome-feature-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+    .welcome-feature-pill svg {
+      width: 15px;
+      height: 15px;
+      color: #c084fc;
+      flex-shrink: 0;
+    }
+    .welcome-open-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 38px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #3b0764;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.34), 0 10px 26px rgba(12, 3, 32, 0.36);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .welcome-open-btn i {
+      font-size: 0.9rem;
+      transition: transform 0.22s ease;
+    }
+    .welcome-open-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: #faf5ff;
+      box-shadow: 0 0 36px rgba(255, 255, 255, 0.48), 0 14px 32px rgba(12, 3, 32, 0.44);
+    }
+    .welcome-open-btn:hover i {
+      transform: translateX(4px);
+    }
+    .welcome-open-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
     /* Printable Media Styling */
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      .navbar, .hero, .selector-wrapper, .service-nav, .btn-change, .btn-print, .btn-primary-pill, .page-header-banner, .page-nav-bottom, .shortcuts-section, .faq-section, .ikd-section, .chat-widget-btn, .chat-window, footer, #page-beranda, #page-ikd, #page-faq { display: none !important; }
+      #welcomeOverlay, .navbar, .hero, .selector-wrapper, .service-nav, .btn-change, .btn-print, .btn-primary-pill, .page-header-banner, .page-nav-bottom, .shortcuts-section, .faq-section, .ikd-section, .chat-widget-btn, .chat-window, footer, #page-beranda, #page-ikd, #page-faq { display: none !important; }
       #page-layanan { display: block !important; }
       .container { max-width: 100%; padding: 0; margin: 0; }
       .content-box, .location-card { border: 1px solid #ccc !important; box-shadow: none !important; padding: 20px !important; margin-bottom: 20px !important; }
@@ -1570,6 +1729,11 @@
       }
     }
     @media (max-width: 600px) {
+      .welcome-overlay { padding: 18px; }
+      .welcome-card { padding: 36px 24px 34px; border-radius: 22px; }
+      .welcome-card h1 { font-size: 1.46rem; }
+      .welcome-desc { font-size: 0.83rem; }
+      .welcome-feature-pill { font-size: 0.76rem; padding: 9px 16px; }
       .hero h1 { font-size: 1.85rem; }
       .grid-select { grid-template-columns: 1fr; }
       .shortcuts-grid { grid-template-columns: 1fr; }
@@ -1579,7 +1743,54 @@
     }
   </style>
 </head>
-<body>
+<body class="welcome-open">
+
+  <!-- Welcome Splash Screen Overlay -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-icon-box" aria-hidden="true">
+        <i class="fa-solid fa-landmark"></i>
+      </div>
+
+      <div class="welcome-top-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"></path>
+          <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"></path>
+        </svg>
+        <span>Layanan Kependudukan Resmi 2026</span>
+      </div>
+
+      <h1 id="welcomeTitle">SELAMAT DATANG DI PORTAL<br>DUKCAPIL</h1>
+
+      <p class="welcome-desc">
+        Pemerintah Kota Gorontalo &mdash; Dinas Kependudukan dan Pencatatan Sipil. Informasi lengkap persyaratan KTP-el, KK, Akta Kelahiran, KIA, &amp; IKD secara instan dan bebas pungli (Rp 0).
+      </p>
+
+      <div class="welcome-badges">
+        <div class="welcome-feature-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          <span>Bebas Pungli &amp; Tanpa Biaya (Rp 0)</span>
+        </div>
+
+        <div class="welcome-feature-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"></path>
+            <circle cx="19" cy="18" r="1.5" fill="currentColor" stroke="none"></circle>
+            <circle cx="5" cy="18" r="1.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>Informasi Persyaratan Wilayah Kota Gorontalo</span>
+        </div>
+      </div>
+
+      <button type="button" id="welcomeOpenBtn" class="welcome-open-btn" onclick="enterPortal()">
+        <span>OPEN</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
 
   <!-- Ambient Soft Purple Glows -->
   <div class="ambient-glow-1"></div>
@@ -2853,6 +3064,24 @@
         chatBody.scrollTop = chatBody.scrollHeight;
       }, 600);
     }
+
+    // Welcome Splash Screen Controller
+    function enterPortal() {
+      const overlay = document.getElementById('welcomeOverlay');
+      if (!overlay || overlay.classList.contains('hidden')) return;
+      overlay.classList.add('hidden');
+      document.body.classList.remove('welcome-open');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 460);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const overlay = document.getElementById('welcomeOverlay');
+      if (overlay && !overlay.classList.contains('hidden') && (e.key === 'Enter' || e.key === 'Escape')) {
+        enterPortal();
+      }
+    });
   </script>
 </body>
 </html>
